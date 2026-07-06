@@ -35,6 +35,70 @@ const KIND = {
   repte: '❓ Repte', missio: '🧩 Missió',
 };
 
+// ----------------------------- contingut audiovisual (fotos · 360 · vídeo) -----------------------------
+function mediaBlock(p) {
+  const photos = String(p.photos || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+  let html = '';
+
+  if (p.panorama_url) {
+    html += `<div class="panorama" data-pano>
+      <img class="pano-track" src="${esc(p.panorama_url)}" alt="Vista 360 de ${esc(p.name)}" draggable="false" />
+      <div class="pano-badge">360° <span class="spin">⟳</span></div>
+      <div class="pano-hint">🔄 Arrossega per mirar al voltant</div>
+    </div>`;
+  }
+
+  if (photos.length) {
+    html += `<div class="gallery">${photos.map((src) => `<img src="${esc(src)}" loading="lazy" alt="${esc(p.name)}" />`).join('')}</div>`;
+  }
+
+  html += `<div class="video-slot" data-video="${p.video_url ? esc(p.video_url) : ''}">`;
+  html += p.video_url
+    ? `<video controls playsinline preload="none" src="${esc(p.video_url)}"></video>`
+    : `<div class="video-placeholder"><span class="play">▶</span><span>Vídeo d'aquest punt</span><span class="muted" style="font-size:12px">(properament)</span></div>`;
+  html += `</div>`;
+
+  return html;
+}
+
+function bindMedia(root) {
+  root.querySelectorAll('[data-pano]').forEach((pano) => {
+    const track = pano.querySelector('.pano-track');
+    let dragging = false, startX = 0, startTx = 0, tx = 0, introDone = false;
+
+    const max = () => Math.max(0, track.offsetWidth - pano.clientWidth);
+    const clamp = (v) => Math.min(0, Math.max(-max(), v));
+    const apply = (v) => { tx = clamp(v); track.style.transform = `translateX(${tx}px)`; };
+
+    // Petita animació d'invitació a interactuar
+    requestAnimationFrame(() => {
+      track.style.transition = 'transform 1s ease';
+      apply(-Math.min(60, max()));
+      setTimeout(() => { apply(0); setTimeout(() => { track.style.transition = 'none'; introDone = true; }, 1050); }, 700);
+    });
+
+    const onDown = (e) => {
+      dragging = true; introDone = true; track.style.transition = 'none';
+      startX = (e.touches ? e.touches[0].clientX : e.clientX); startTx = tx;
+      pano.classList.add('grabbing');
+    };
+    const onMove = (e) => {
+      if (!dragging) return;
+      const x = (e.touches ? e.touches[0].clientX : e.clientX);
+      apply(startTx + (x - startX));
+    };
+    const onUp = () => { dragging = false; pano.classList.remove('grabbing'); };
+
+    pano.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+  });
+
+  root.querySelectorAll('.video-placeholder').forEach((el) => {
+    el.onclick = () => toast('Vídeo d\'exemple: aquí s\'incrustaria un vídeo curt real d\'aquest punt.');
+  });
+}
+
 // ----------------------------- router -----------------------------
 const routes = [];
 function route(re, handler) { routes.push({ re, handler }); }
@@ -214,11 +278,13 @@ route(/^\/scan\/([^/]+)$/, async (code) => {
         <span class="tag">${KIND[p.kind] || p.kind}</span>
         <p class="content-box">${esc(p.content || p.description || '')}</p>
       </div>
+      ${mediaBlock(p)}
       ${celebrate}${newBadges}
       <div class="spacer"></div>
       <a class="btn" href="#/world/${esc(w.slug)}">Veure el territori</a>
       <div class="spacer"></div>
       <a class="btn secondary" href="#/scanner">Escanejar un altre punt</a>`;
+    bindMedia(app);
   }
 
   // Mostra previsualització + botó per reclamar
@@ -230,9 +296,11 @@ route(/^\/scan\/([^/]+)$/, async (code) => {
       <div class="place">${esc(w.logo)} ${esc(w.name)}</div>
       ${data.scanned ? '<div class="tag" style="margin-top:10px">Ja descobert</div>' : `<div class="reward">⭐ +${p.xp_reward} XP</div>`}
     </div>
-    <div class="card"><p class="content-box">${esc(p.description || '')}</p></div>
+    <div class="card"><p class="content-box">${esc(p.content || p.description || '')}</p></div>
+    ${mediaBlock(p)}
     <div class="spacer"></div>
     <button class="btn" id="claim">${data.scanned ? 'Tornar a veure' : 'Descobrir aquest punt'}</button>`;
+  bindMedia(app);
   document.getElementById('claim').onclick = claim;
 });
 

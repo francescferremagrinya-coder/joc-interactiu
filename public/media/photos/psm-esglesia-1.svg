@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3a67"/>
+      <stop offset="1" stop-color="#e0a458"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="700" fill="url(#sky2)"/>
+  <ellipse cx="630" cy="546" rx="380" ry="160" fill="#1f2a44" opacity="0.7"/>
+  <ellipse cx="270" cy="595" rx="300" ry="120" fill="#2c3a5c" opacity="0.9"/>
+  <text x="450" y="350" font-size="200" text-anchor="middle" dominant-baseline="middle">⛪</text>
+  <text x="450" y="658" font-size="24" font-family="sans-serif" fill="#ffffff" text-anchor="middle" opacity="0.75">FOTO D'EXEMPLE · Església de Santa Maria</text>
+</svg>

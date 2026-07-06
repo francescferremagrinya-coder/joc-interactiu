@@ -49,6 +49,9 @@ export function initSchema() {
       lng          REAL,
       xp_reward    INTEGER NOT NULL DEFAULT 50,
       order_index  INTEGER NOT NULL DEFAULT 0,
+      photos       TEXT,   -- URLs separades per salt de línia
+      video_url    TEXT,
+      panorama_url TEXT,   -- imatge panoràmica per al visor 360
       created_at   TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
@@ -97,4 +100,11 @@ export function initSchema() {
       UNIQUE(user_id, mission_id)
     );
   `);
+
+  // Migració suau: afegeix columnes de contingut audiovisual si falten
+  // (bases de dades creades abans d'incorporar fotos/vídeo/360).
+  const cols = db.prepare("PRAGMA table_info(qr_points)").all().map((c) => c.name);
+  for (const [col, def] of [['photos', 'TEXT'], ['video_url', 'TEXT'], ['panorama_url', 'TEXT']]) {
+    if (!cols.includes(col)) db.exec(`ALTER TABLE qr_points ADD COLUMN ${col} ${def}`);
+  }
 }

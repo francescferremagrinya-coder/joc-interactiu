@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="900" viewBox="0 0 2200 900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3a67"/>
+      <stop offset="1" stop-color="#e0a458"/>
+    </linearGradient>
+  </defs>
+  <rect width="2200" height="900" fill="url(#sky)"/>
+  <circle cx="1804" cy="198" r="70" fill="#e8c07d" opacity="0.85"/>
+  <ellipse cx="0" cy="648" rx="160" ry="64" fill="#1f2a44" opacity="0.6"/><ellipse cx="169.23076923076923" cy="648" rx="200" ry="80" fill="#1f2a44" opacity="0.6"/><ellipse cx="338.46153846153845" cy="648" rx="240" ry="96" fill="#1f2a44" opacity="0.6"/><ellipse cx="507.69230769230774" cy="648" rx="160" ry="64" fill="#1f2a44" opacity="0.6"/><ellipse cx="676.9230769230769" cy="648" rx="200" ry="80" fill="#1f2a44" opacity="0.6"/><ellipse cx="846.1538461538462" cy="648" rx="240" ry="96" fill="#1f2a44" opacity="0.6"/><ellipse cx="1015.3846153846155" cy="648" rx="160" ry="64" fill="#1f2a44" opacity="0.6"/><ellipse cx="1184.6153846153845" cy="648" rx="200" ry="80" fill="#1f2a44" opacity="0.6"/><ellipse cx="1353.8461538461538" cy="648" rx="240" ry="96" fill="#1f2a44" opacity="0.6"/><ellipse cx="1523.076923076923" cy="648" rx="160" ry="64" fill="#1f2a44" opacity="0.6"/><ellipse cx="1692.3076923076924" cy="648" rx="200" ry="80" fill="#1f2a44" opacity="0.6"/><ellipse cx="1861.5384615384614" cy="648" rx="240" ry="96" fill="#1f2a44" opacity="0.6"/><ellipse cx="2030.769230769231" cy="648" rx="160" ry="64" fill="#1f2a44" opacity="0.6"/><ellipse cx="2200" cy="648" rx="200" ry="80" fill="#1f2a44" opacity="0.6"/>
+  <ellipse cx="110" cy="720" rx="130" ry="49.4" fill="#2c3a5c" opacity="0.85"/><ellipse cx="330" cy="720" rx="160" ry="60.8" fill="#2c3a5c" opacity="0.85"/><ellipse cx="550" cy="720" rx="190" ry="72.2" fill="#2c3a5c" opacity="0.85"/><ellipse cx="770" cy="720" rx="220" ry="83.6" fill="#2c3a5c" opacity="0.85"/><ellipse cx="990" cy="720" rx="130" ry="49.4" fill="#2c3a5c" opacity="0.85"/><ellipse cx="1210" cy="720" rx="160" ry="60.8" fill="#2c3a5c" opacity="0.85"/><ellipse cx="1430" cy="720" rx="190" ry="72.2" fill="#2c3a5c" opacity="0.85"/><ellipse cx="1650" cy="720" rx="220" ry="83.6" fill="#2c3a5c" opacity="0.85"/><ellipse cx="1870" cy="720" rx="130" ry="49.4" fill="#2c3a5c" opacity="0.85"/><ellipse cx="2090" cy="720" rx="160" ry="60.8" fill="#2c3a5c" opacity="0.85"/>
+  <rect x="970" y="450" width="260" height="288" rx="10" fill="#e8c07d" opacity="0.18"/>
+  <text x="1100" y="558" font-size="220" text-anchor="middle" dominant-baseline="middle">⛪</text>
+  <text x="1100" y="774" font-size="46" font-family="sans-serif" font-weight="700" fill="#ffffff" text-anchor="middle" opacity="0.92">Església de Santa Maria</text>
+  <text x="1100" y="837" font-size="26" font-family="sans-serif" fill="#ffffff" text-anchor="middle" opacity="0.7">IMATGE 360 D'EXEMPLE · A SUBSTITUIR PER CONTINGUT REAL</text>
+</svg>

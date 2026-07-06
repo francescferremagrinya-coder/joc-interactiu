@@ -111,6 +111,48 @@ button { font-family: inherit; cursor: pointer; }
 .reward { display: inline-flex; gap: 8px; align-items: center; background: rgba(245,196,81,0.14); color: var(--gold); font-weight: 800; padding: 10px 16px; border-radius: 999px; margin-top: 14px; font-size: 18px; }
 .content-box { color: #d4e3d8; line-height: 1.6; }
 
+/* ---------- 360 panorama ---------- */
+.panorama {
+  position: relative; height: 220px; border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--line); background: #000; margin-top: 14px; touch-action: none; cursor: grab;
+}
+.panorama.grabbing { cursor: grabbing; }
+.pano-track {
+  position: absolute; top: 0; left: 0; height: 100%; width: 260%;
+  object-fit: cover; will-change: transform; user-select: none; -webkit-user-drag: none;
+}
+.pano-badge {
+  position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.5); color: #fff;
+  font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px; letter-spacing: .5px;
+  display: flex; align-items: center; gap: 4px; pointer-events: none;
+}
+.pano-badge .spin { display: inline-block; animation: spin 2.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.pano-hint {
+  position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; color: #fff;
+  font-size: 12px; opacity: 0.85; pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+
+/* ---------- gallery ---------- */
+.gallery { display: flex; gap: 10px; overflow-x: auto; margin-top: 14px; scroll-snap-type: x mandatory; padding-bottom: 2px; }
+.gallery img {
+  flex: none; width: 78%; max-width: 320px; aspect-ratio: 4/3; object-fit: cover;
+  border-radius: 14px; border: 1px solid var(--line); scroll-snap-align: start; background: #0b120e;
+}
+
+/* ---------- video slot ---------- */
+.video-slot { margin-top: 14px; }
+.video-slot video { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); background: #000; display: block; }
+.video-placeholder {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  height: 140px; border-radius: var(--radius); border: 1px dashed var(--line); color: var(--muted);
+  font-size: 13px; background: rgba(255,255,255,0.02); cursor: pointer;
+}
+.video-placeholder .play {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--brand); color: #07120b;
+  display: grid; place-items: center; font-size: 16px;
+}
+
 /* ---------- scanner ---------- */
 #reader { width: 100%; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #000; aspect-ratio: 3/4; }
 #reader video { width: 100%; height: 100%; object-fit: cover; }

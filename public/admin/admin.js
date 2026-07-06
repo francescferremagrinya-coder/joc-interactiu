@@ -252,6 +252,9 @@ route(/^\/world\/(\d+)$/, async (id) => {
       { name: 'description', label: 'Descripció breu' },
       { name: 'content', label: 'Contingut (història/curiositat…)', type: 'textarea' },
       { name: 'xp_reward', label: 'XP', type: 'number', value: 50 },
+      { name: 'panorama_url', label: 'Imatge 360 (URL)', placeholder: '/media/panoramas/exemple.svg' },
+      { name: 'photos', label: 'Fotos (una URL per línia)', type: 'textarea' },
+      { name: 'video_url', label: 'Vídeo (URL)', placeholder: 'https://…' },
     ]);
     if (!d) return;
     const { ok } = await api(`admin/worlds/${id}/points`, { method: 'POST', body: d });
@@ -264,6 +267,9 @@ route(/^\/world\/(\d+)$/, async (id) => {
       { name: 'description', label: 'Descripció breu' },
       { name: 'content', label: 'Contingut', type: 'textarea' },
       { name: 'xp_reward', label: 'XP', type: 'number' },
+      { name: 'panorama_url', label: 'Imatge 360 (URL)' },
+      { name: 'photos', label: 'Fotos (una URL per línia)', type: 'textarea' },
+      { name: 'video_url', label: 'Vídeo (URL)' },
     ], p);
     if (!d) return;
     const { ok } = await api(`admin/points/${p.id}`, { method: 'PUT', body: { ...d, xp_reward: Number(d.xp_reward) } });

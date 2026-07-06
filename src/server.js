@@ -302,16 +302,17 @@ async function api(req, res, url) {
     if (!requireAdmin()) return;
     const w = ownsWorld(Number(seg[2]));
     if (!w) return;
-    const { name, kind, description, content, lat, lng, xp_reward, order_index } = body;
+    const { name, kind, description, content, lat, lng, xp_reward, order_index, photos, video_url, panorama_url } = body;
     if (!name) return json(res, 400, { error: 'missing_name' });
     const code = `${w.slug}-${Math.random().toString(36).slice(2, 8)}`;
     const info = db.prepare(
-      `INSERT INTO qr_points (world_id, code, name, kind, description, content, lat, lng, xp_reward, order_index)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      `INSERT INTO qr_points (world_id, code, name, kind, description, content, lat, lng, xp_reward, order_index, photos, video_url, panorama_url)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     ).run(
       w.id, code, name, kind || 'historia', description || null, content || null,
       lat ?? null, lng ?? null, xp_reward || 50,
-      order_index ?? (db.prepare('SELECT COALESCE(MAX(order_index),0)+1 n FROM qr_points WHERE world_id = ?').get(w.id).n)
+      order_index ?? (db.prepare('SELECT COALESCE(MAX(order_index),0)+1 n FROM qr_points WHERE world_id = ?').get(w.id).n),
+      photos || null, video_url || null, panorama_url || null
     );
     return json(res, 201, { point: db.prepare('SELECT * FROM qr_points WHERE id = ?').get(info.lastInsertRowid) });
   }
@@ -323,7 +324,7 @@ async function api(req, res, url) {
     if (!point) return json(res, 404, { error: 'not_found' });
     if (!ownsWorld(point.world_id)) return;
     if (method === 'PUT') {
-      const f = ['name', 'kind', 'description', 'content', 'lat', 'lng', 'xp_reward', 'order_index'];
+      const f = ['name', 'kind', 'description', 'content', 'lat', 'lng', 'xp_reward', 'order_index', 'photos', 'video_url', 'panorama_url'];
       const sets = [], vals = [];
       for (const k of f) if (k in body) { sets.push(`${k} = ?`); vals.push(body[k]); }
       if (sets.length) { vals.push(point.id); db.prepare(`UPDATE qr_points SET ${sets.join(', ')} WHERE id = ?`).run(...vals); }
